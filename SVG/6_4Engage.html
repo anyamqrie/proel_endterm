@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Task 6.1 - Harry Potter SVG Text Art</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      background-color: #12151e;
+      color: #f0e6d2;
+      font-family: Georgia, 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+      color: #d4af37;
+    }
+    p {
+      margin: 0 0 20px 0;
+      font-size: 14px;
+      color: #b8b0a0;
+    }
+    .canvas-box {
+      background: #1a1f2e;
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      padding: 10px;
+    }
+    svg {
+      display: block;
+    }
+    .hallows-text {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Learning Task 6.1: SVG Text Art</h1>
+  <p>The Deathly Hallows Symbol Formed with Combined SVG Paths (900 &times; 780)</p>
+
+  <div class="canvas-box">
+    <svg width="900" height="780" viewBox="0 0 900 780" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Subtle background glow -->
+        <radialGradient id="magicGlow" cx="50%" cy="55%" r="50%">
+          <stop offset="0%" stop-color="#2c3654" />
+          <stop offset="100%" stop-color="#141824" />
+        </radialGradient>
+
+        <!-- Path 1: Cloak of Invisibility (Outer Triangle) -->
+        <!-- Left slope (bottom-left to top-apex) -->
+        <path id="cloak-left" d="M 160,670 L 450,130" />
+        <!-- Right slope (top-apex to bottom-right) -->
+        <path id="cloak-right" d="M 450,130 L 740,670" />
+        <!-- Base (bottom-left to bottom-right) -->
+        <path id="cloak-base" d="M 160,670 L 740,670" />
+
+        <!-- Path 2: Resurrection Stone (Inner Circle centered at 450, 490 with radius 175) -->
+        <path id="stone-circle" d="M 450,315 A 175,175 0 1,1 449.9,315" />
+
+        <!-- Path 3: Elder Wand (Center Vertical Line from apex to base) -->
+        <path id="elder-wand" d="M 450,145 L 450,660" />
+
+        <!-- Path 4: Decorative Bottom Banner Arc -->
+        <path id="bottom-arc" d="M 220,720 Q 450,765 680,720" />
+      </defs>
+
+      <!-- Background -->
+      <rect width="900" height="780" fill="url(#magicGlow)" />
+
+      <!-- Faint guide lines so the symbol stays crisp and readable -->
+      <polygon points="160,670 450,130 740,670" fill="none" stroke="#d4af37" stroke-opacity="0.18" stroke-width="2" />
+      <circle cx="450" cy="490" r="175" fill="none" stroke="#d4af37" stroke-opacity="0.18" stroke-width="2" />
+      <line x1="450" y1="130" x2="450" y2="670" stroke="#d4af37" stroke-opacity="0.18" stroke-width="2" />
+
+      <!-- 1. Cloak of Invisibility (Triangle Text Paths) -->
+      <text class="hallows-text" fill="#f5d76e" font-size="19">
+        <textPath href="#cloak-left" startOffset="50%" text-anchor="middle">
+          HAPPINESS CAN BE FOUND EVEN IN THE DARKEST OF TIMES
+        </textPath>
+      </text>
+
+      <text class="hallows-text" fill="#f5d76e" font-size="19">
+        <textPath href="#cloak-right" startOffset="50%" text-anchor="middle">
+          IF ONE ONLY REMEMBERS TO TURN ON THE LIGHT
+        </textPath>
+      </text>
+
+      <text class="hallows-text" fill="#e6c252" font-size="18">
+        <textPath href="#cloak-base" startOffset="50%" text-anchor="middle">
+          &bull; ALBUS DUMBLEDORE &bull; HOGWARTS &bull; LUMOS MAXIMA &bull;
+        </textPath>
+      </text>
+
+      <!-- 2. Resurrection Stone (Circle Text Path) -->
+      <text class="hallows-text" fill="#7ec8e3" font-size="17.5">
+        <textPath href="#stone-circle" startOffset="50%" text-anchor="middle">
+          IT DOES NOT DO TO DWELL ON DREAMS AND FORGET TO LIVE &bull; AFTER ALL THIS TIME &bull; ALWAYS &bull;
+        </textPath>
+      </text>
+
+      <!-- 3. Elder Wand (Vertical Text Path) -->
+      <text class="hallows-text" fill="#ffffff" font-size="18">
+        <textPath href="#elder-wand" startOffset="50%" text-anchor="middle">
+          THE WAND CHOOSES THE WIZARD &bull; EXPECTO PATRONUM
+        </textPath>
+      </text>
+
+      <!-- 4. Bottom Accent Text -->
+      <text class="hallows-text" fill="#b8b0a0" font-size="15">
+        <textPath href="#bottom-arc" startOffset="50%" text-anchor="middle">
+          &starf; THE DEATHLY HALLOWS &starf;
+        </textPath>
+      </text>
+    </svg>
+  </div>
+
+</body>
+</html>
