@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Task 5.1 - SVG Graphical Art</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px;
+      margin: 0;
+      color: #2c3e50;
+    }
+    h1 {
+      margin-bottom: 5px;
+      font-size: 24px;
+    }
+    p.subtitle {
+      margin-top: 0;
+      margin-bottom: 30px;
+      color: #555;
+      font-size: 14px;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1550px;
+    }
+    .art-card {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      width: 200px;
+    }
+    svg {
+      display: block;
+      background-color: #fdfbf7;
+      border: 1px solid #e0e0e0;
+    }
+    .caption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #34495e;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Learning Task 5.1: SVG Graphical Art</h1>
+  <p class="subtitle">7 Graphical Art Panels (200 &times; 300) using Combined SVG Elements</p>
+
+  <div class="gallery">
+
+    <!-- 1. Line and Circle -->
+    <div class="art-card">
+      <svg width="200" height="300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Vertical & Diagonal Lines -->
+        <line x1="40" y1="0" x2="40" y2="300" stroke="#e76f51" stroke-width="4" />
+        <line x1="100" y1="0" x2="100" y2="300" stroke="#2a9d8f" stroke-width="4" />
+        <line x1="160" y1="0" x2="160" y2="300" stroke="#e9c46a" stroke-width="4" />
+        <line x1="0" y1="60" x2="200" y2="240" stroke="#264653" stroke-width="3" />
+        <line x1="200" y1="60" x2="0" y2="240" stroke="#264653" stroke-width="3" />
+        <!-- Circles -->
+        <circle cx="40" cy="60" r="22" fill="#e76f51" />
+        <circle cx="40" cy="60" r="10" fill="#fdfbf7" />
+        <circle cx="100" cy="150" r="35" fill="#2a9d8f" />
+        <circle cx="100" cy="150" r="18" fill="#e9c46a" />
+        <circle cx="160" cy="240" r="22" fill="#e76f51" />
+        <circle cx="160" cy="240" r="10" fill="#fdfbf7" />
+        <circle cx="160" cy="60" r="15" fill="#264653" />
+        <circle cx="40" cy="240" r="15" fill="#264653" />
+      </svg>
+      <div class="caption">1. Line and Circle</div>
+    </div>
+
+    <!-- 2. Circle and Rectangle -->
+    <div class="art-card">
+      <svg width="200" height="300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background & Striped Rectangles -->
+        <rect x="0" y="0" width="200" height="300" fill="#f4a261" />
+        <rect x="0" y="25" width="200" height="30" fill="#2a9d8f" />
+        <rect x="0" y="95" width="200" height="30" fill="#2a9d8f" />
+        <rect x="0" y="165" width="200" height="30" fill="#2a9d8f" />
+        <rect x="0" y="235" width="200" height="30" fill="#2a9d8f" />
+        <!-- Circles inside stripes -->
+        <circle cx="35" cy="40" r="10" fill="#fdfbf7" />
+        <circle cx="100" cy="40" r="10" fill="#fdfbf7" />
+        <circle cx="165" cy="40" r="10" fill="#fdfbf7" />
+
+        <circle cx="65" cy="110" r="10" fill="#e9c46a" />
+        <circle cx="135" cy="110" r="10" fill="#e9c46a" />
+
+        <circle cx="35" cy="180" r="10" fill="#fdfbf7" />
+        <circle cx="100" cy="180" r="10" fill="#fdfbf7" />
+        <circle cx="165" cy="180" r="10" fill="#fdfbf7" />
+
+        <circle cx="65" cy="250" r="10" fill="#e9c46a" />
+        <circle cx="135" cy="250" r="10" fill="#e9c46a" />
+      </svg>
+      <div class="caption">2. Circle and Rectangle</div>
+    </div>
+
+    <!-- 3. Polyline and Circle -->
+    <div class="art-card">
+      <svg width="200" height="300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Zig-zag Polylines -->
+        <polyline points="0,40 50,15 100,40 150,15 200,40" fill="none" stroke="#e76f51" stroke-width="10" />
+        <polyline points="0,100 50,75 100,100 150,75 200,100" fill="none" stroke="#2a9d8f" stroke-width="10" />
+        <polyline points="0,160 50,135 100,160 150,135 200,160" fill="none" stroke="#264653" stroke-width="10" />
+        <polyline points="0,220 50,195 100,220 150,195 200,220" fill="none" stroke="#2a9d8f" stroke-width="10" />
+        <polyline points="0,280 50,255 100,280 150,255 200,280" fill="none" stroke="#e76f51" stroke-width="10" />
+        <!-- Accent Circles -->
+        <circle cx="50" cy="52" r="9" fill="#e9c46a" />
+        <circle cx="150" cy="52" r="9" fill="#e9c46a" />
+        <circle cx="100" cy="122" r="11" fill="#e76f51" />
+        <circle cx="50" cy="182" r="9" fill="#e9c46a" />
+        <circle cx="150" cy="182" r="9" fill="#e9c46a" />
+        <circle cx="100" cy="242" r="11" fill="#264653" />
+      </svg>
+      <div class="caption">3. Polyline and Circle</div>
+    </div>
+
+    <!-- 4. Polygon and Ellipse -->
+    <div class="art-card">
+      <svg width="200" height="300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top & Bottom Chevron Polygons -->
+        <polygon points="0,0 200,0 200,55 100,85 0,55" fill="#e76f51" />
+        <polygon points="0,300 200,300 200,245 100,215 0,245" fill="#e76f51" />
+        <!-- Central Diamond Polygon -->
+        <polygon points="100,85 185,150 100,215 15,150" fill="#2a9d8f" />
+        <!-- Layered Ellipses -->
+        <ellipse cx="100" cy="150" rx="55" ry="32" fill="#e9c46a" />
+        <ellipse cx="100" cy="150" rx="22" ry="48" fill="#264653" />
+        <ellipse cx="100" cy="30" rx="40" ry="12" fill="#fdfbf7" />
+        <ellipse cx="100" cy="270" rx="40" ry="12" fill="#fdfbf7" />
+      </svg>
+      <div class="caption">4. Polygon and Ellipse</div>
+    </div>
+
+    <!-- 5. Circle, Line and Rectangle -->
+    <div class="art-card">
+      <svg width="200" height="300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rectangles -->
+        <rect x="0" y="0" width="200" height="300" fill="#f4a261" />
+        <rect x="20" y="20" width="160" height="45" fill="#264653" />
+        <rect x="20" y="128" width="160" height="45" fill="#264653" />
+        <rect x="20" y="235" width="160" height="45" fill="#264653" />
+        <!-- Dividing Lines -->
+        <line x1="0" y1="96" x2="200" y2="96" stroke="#fdfbf7" stroke-width="5" />
+        <line x1="0" y1="204" x2="200" y2="204" stroke="#fdfbf7" stroke-width="5" />
+        <!-- Circles -->
+        <circle cx="50" cy="42" r="10" fill="#2a9d8f" />
+        <circle cx="100" cy="42" r="10" fill="#e9c46a" />
+        <circle cx="150" cy="42" r="10" fill="#e76f51" />
+
+        <circle cx="50" cy="150" r="10" fill="#e76f51" />
+        <circle cx="100" cy="150" r="10" fill="#2a9d8f" />
+        <circle cx="150" cy="150" r="10" fill="#e9c46a" />
+
+        <circle cx="50" cy="257" r="10" fill="#e9c46a" />
+        <circle cx="100" cy="257" r="10" fill="#e76f51" />
+        <circle cx="150" cy="257" r="10" fill="#2a9d8f" />
+      </svg>
+      <div class="caption">5. Circle, Line and Rectangle</div>
+    </div>
+
+    <!-- 6. Polyline and Polygon -->
+    <div class="art-card">
+      <svg width="200" height="300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Geometric Polygons -->
+        <polygon points="0,0 100,0 0,110" fill="#e76f51" />
+        <polygon points="200,0 100,0 200,110" fill="#e76f51" />
+        <polygon points="100,55 165,150 100,245 35,150" fill="#2a9d8f" />
+        <polygon points="0,300 100,300 0,190" fill="#264653" />
+        <polygon points="200,300 100,300 200,190" fill="#264653" />
+        <!-- Decorative Polylines -->
+        <polyline points="10,120 55,150 10,180" fill="none" stroke="#e9c46a" stroke-width="7" />
+        <polyline points="190,120 145,150 190,180" fill="none" stroke="#e9c46a" stroke-width="7" />
+        <polyline points="60,150 100,115 140,150 100,185 60,150" fill="none" stroke="#fdfbf7" stroke-width="5" />
+      </svg>
+      <div class="caption">6. Polyline and Polygon</div>
+    </div>
+
+    <!-- 7. Circle, Rectangle, Polyline, Polygon and Ellipse -->
+    <div class="art-card">
+      <svg width="200" height="300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rectangle Background -->
+        <rect x="0" y="0" width="200" height="300" fill="#264653" />
+        <rect x="15" y="15" width="170" height="270" fill="#f4a261" />
+        <!-- Polygon Mountain/Triangle -->
+        <polygon points="15,285 100,120 185,285" fill="#e76f51" />
+        <!-- Polyline Zig-Zag -->
+        <polyline points="15,210 57,185 100,210 143,185 185,210" fill="none" stroke="#fdfbf7" stroke-width="6" />
+        <!-- Ellipse Sun/Halo -->
+        <ellipse cx="100" cy="80" rx="52" ry="26" fill="#2a9d8f" />
+        <!-- Circles -->
+        <circle cx="100" cy="80" r="15" fill="#e9c46a" />
+        <circle cx="55" cy="45" r="8" fill="#264653" />
+        <circle cx="145" cy="45" r="8" fill="#264653" />
+        <circle cx="100" cy="250" r="14" fill="#264653" />
+      </svg>
+      <div class="caption">7. Circle, Rectangle, Polyline, Polygon and Ellipse</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
