@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Task 7.1 - HTML5 Canvas Graphical Arts</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+    }
+    p {
+      margin: 0 0 28px 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 224px);
+      gap: 20px;
+      justify-content: center;
+    }
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: repeat(2, 224px);
+      }
+    }
+    .card {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+      text-align: center;
+    }
+    canvas {
+      display: block;
+      background: #f8fafc;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .label {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Learning Task 7.1: HTML5 Canvas Graphical Arts</h1>
+  <p>8 Original Graphics Drawn with HTML5 Canvas (200 &times; 200)</p>
+
+  <div class="grid">
+    <div class="card">
+      <canvas id="art1" width="200" height="200"></canvas>
+      <div class="label">1. Rocket Ship</div>
+    </div>
+    <div class="card">
+      <canvas id="art2" width="200" height="200"></canvas>
+      <div class="label">2. Crescent Moon &amp; Stars</div>
+    </div>
+    <div class="card">
+      <canvas id="art3" width="200" height="200"></canvas>
+      <div class="label">3. Ringed Planet</div>
+    </div>
+    <div class="card">
+      <canvas id="art4" width="200" height="200"></canvas>
+      <div class="label">4. Sailboat</div>
+    </div>
+    <div class="card">
+      <canvas id="art5" width="200" height="200"></canvas>
+      <div class="label">5. Vintage Camera</div>
+    </div>
+    <div class="card">
+      <canvas id="art6" width="200" height="200"></canvas>
+      <div class="label">6. Cactus in Pot</div>
+    </div>
+    <div class="card">
+      <canvas id="art7" width="200" height="200"></canvas>
+      <div class="label">7. Hot Air Balloon</div>
+    </div>
+    <div class="card">
+      <canvas id="art8" width="200" height="200"></canvas>
+      <div class="label">8. Lighthouse</div>
+    </div>
+  </div>
+
+  <script>
+    // 1. ROCKET SHIP
+    (() => {
+      const ctx = document.getElementById('art1').getContext('2d');
+      // Exhaust flame
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(85, 148);
+      ctx.lineTo(100, 185);
+      ctx.lineTo(115, 148);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.moveTo(91, 148);
+      ctx.lineTo(100, 172);
+      ctx.lineTo(109, 148);
+      ctx.closePath();
+      ctx.fill();
+
+      // Side Fins
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(75, 115);
+      ctx.lineTo(52, 145);
+      ctx.lineTo(75, 142);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(125, 115);
+      ctx.lineTo(148, 145);
+      ctx.lineTo(125, 142);
+      ctx.closePath();
+      ctx.fill();
+
+      // Main Body
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.moveTo(100, 22);
+      ctx.quadraticCurveTo(132, 65, 125, 145);
+      ctx.lineTo(75, 145);
+      ctx.quadraticCurveTo(68, 65, 100, 22);
+      ctx.closePath();
+      ctx.fill();
+
+      // Nose Cone
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(100, 22);
+      ctx.quadraticCurveTo(114, 42, 118, 55);
+      ctx.lineTo(82, 55);
+      ctx.quadraticCurveTo(86, 42, 100, 22);
+      ctx.closePath();
+      ctx.fill();
+
+      // Window
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.arc(100, 88, 17, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(100, 88, 12, 0, Math.PI * 2);
+      ctx.fill();
+    })();
+
+    // 2. CRESCENT MOON & STARS
+    (() => {
+      const ctx = document.getElementById('art2').getContext('2d');
+      // Dark night circle backdrop
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(100, 100, 82, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crescent Moon
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(92, 100, 44, 0.25 * Math.PI, 1.75 * Math.PI);
+      ctx.arc(112, 100, 36, 1.65 * Math.PI, 0.35 * Math.PI, true);
+      ctx.closePath();
+      ctx.fill();
+
+      // Helper for 4-point sparkles
+      function drawStar(cx, cy, r) {
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r);
+        ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+        ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+        ctx.fill();
+      }
+      drawStar(132, 68, 12);
+      drawStar(145, 112, 9);
+      drawStar(118, 140, 7);
+    })();
+
+    // 3. RINGED PLANET
+    (() => {
+      const ctx = document.getElementById('art3').getContext('2d');
+      // Back half of ring
+      ctx.save();
+      ctx.translate(100, 100);
+      ctx.rotate(-0.35);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 78, 22, 0, Math.PI, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Planet Sphere
+      const grad = ctx.createLinearGradient(55, 55, 145, 145);
+      grad.addColorStop(0, '#a855f7');
+      grad.addColorStop(0.5, '#6366f1');
+      grad.addColorStop(1, '#3b82f6');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(100, 100, 44, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Front half of ring
+      ctx.save();
+      ctx.translate(100, 100);
+      ctx.rotate(-0.35);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 78, 22, 0, 0, Math.PI);
+      ctx.stroke();
+      ctx.restore();
+    })();
+
+    // 4. SAILBOAT
+    (() => {
+      const ctx = document.getElementById('art4').getContext('2d');
+      // Sun
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(148, 52, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mast
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(97, 36, 5, 95);
+
+      // Left Sail
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.moveTo(95, 42);
+      ctx.lineTo(44, 122);
+      ctx.lineTo(95, 122);
+      ctx.closePath();
+      ctx.fill();
+
+      // Right Sail
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath();
+      ctx.moveTo(104, 48);
+      ctx.lineTo(152, 122);
+      ctx.lineTo(104, 122);
+      ctx.closePath();
+      ctx.fill();
+
+      // Boat Hull
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath();
+      ctx.moveTo(32, 130);
+      ctx.lineTo(168, 130);
+      ctx.lineTo(148, 158);
+      ctx.lineTo(52, 158);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ocean Waves
+      ctx.fillStyle = '#0ea5e9';
+      ctx.fillRect(20, 156, 160, 22);
+    })();
+
+    // 5. VINTAGE CAMERA
+    (() => {
+      const ctx = document.getElementById('art5').getContext('2d');
+      // Shutter button & Viewfinder
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(42, 48, 24, 12);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(138, 50, 18, 10);
+
+      // Top Silver Plate
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.roundRect(28, 58, 144, 24, [10, 10, 0, 0]);
+      ctx.fill();
+
+      // Leather Body
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.roundRect(28, 82, 144, 72, [0, 0, 10, 10]);
+      ctx.fill();
+
+      // Flash
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(136, 65, 22, 12);
+
+      // Outer Lens Ring
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.arc(100, 114, 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Inner Lens
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(100, 114, 25, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lens Glare
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(92, 106, 7, 0, Math.PI * 2);
+      ctx.fill();
+    })();
+
+    // 6. CACTUS IN POT
+    (() => {
+      const ctx = document.getElementById('art6').getContext('2d');
+      // Main Cactus Trunk
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath();
+      ctx.roundRect(84, 36, 32, 92, [16, 16, 0, 0]);
+      ctx.fill();
+
+      // Left Arm
+      ctx.beginPath();
+      ctx.roundRect(54, 65, 30, 18, 9);
+      ctx.roundRect(54, 48, 18, 35, 9);
+      ctx.fill();
+
+      // Right Arm
+      ctx.beginPath();
+      ctx.roundRect(116, 78, 30, 18, 9);
+      ctx.roundRect(128, 58, 18, 38, 9);
+      ctx.fill();
+
+      // Pink Flower on Top
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.arc(100, 32, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Terracotta Pot Rim
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(62, 124, 76, 14);
+
+      // Pot Base
+      ctx.fillStyle = '#c2410c';
+      ctx.beginPath();
+      ctx.moveTo(68, 138);
+      ctx.lineTo(132, 138);
+      ctx.lineTo(122, 178);
+      ctx.lineTo(78, 178);
+      ctx.closePath();
+      ctx.fill();
+    })();
+
+    // 7. HOT AIR BALLOON
+    (() => {
+      const ctx = document.getElementById('art7').getContext('2d');
+      // Ropes
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(82, 124);
+      ctx.lineTo(88, 152);
+      ctx.moveTo(118, 124);
+      ctx.lineTo(112, 152);
+      ctx.stroke();
+
+      // Outer Balloon Envelope
+      ctx.fillStyle = '#ec4899';
+      ctx.beginPath();
+      ctx.moveTo(100, 22);
+      ctx.bezierCurveTo(155, 22, 155, 92, 118, 126);
+      ctx.lineTo(82, 126);
+      ctx.bezierCurveTo(45, 92, 45, 22, 100, 22);
+      ctx.fill();
+
+      // Center Stripe
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.moveTo(100, 22);
+      ctx.bezierCurveTo(124, 22, 124, 92, 108, 126);
+      ctx.lineTo(92, 126);
+      ctx.bezierCurveTo(76, 92, 76, 22, 100, 22);
+      ctx.fill();
+
+      // Basket
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(85, 152, 30, 24);
+    })();
+
+    // 8. LIGHTHOUSE
+    (() => {
+      const ctx = document.getElementById('art8').getContext('2d');
+      // Light Beams
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(100, 48);
+      ctx.lineTo(20, 28);
+      ctx.lineTo(20, 68);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(100, 48);
+      ctx.lineTo(180, 28);
+      ctx.lineTo(180, 68);
+      ctx.closePath();
+      ctx.fill();
+
+      // Tower Base (White)
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.moveTo(84, 62);
+      ctx.lineTo(116, 62);
+      ctx.lineTo(126, 165);
+      ctx.lineTo(74, 165);
+      ctx.closePath();
+      ctx.fill();
+
+      // Red Stripes
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(81, 92);
+      ctx.lineTo(119, 92);
+      ctx.lineTo(121, 114);
+      ctx.lineTo(79, 114);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(77, 136);
+      ctx.lineTo(
